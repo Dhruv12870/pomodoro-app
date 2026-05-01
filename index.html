@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Forest Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="tabs">
+      <button id="timerTab" class="active">Timer</button>
+      <button id="forestTab">My Forest</button>
+    </nav>
+
+    <section id="timerPage" class="page active-page">
+      <div class="tree-container">
+        <div id="treeVisual" class="tree-visual">🌱</div>
+        <p id="treeStageText">Seed Stage</p>
+      </div>
+      
+      <div class="task-input-container">
+        <input type="text" id="taskInput" placeholder="What are you working on?">
+      </div>
+      
+      <div class="timer-display">
+        <h1 id="timeDisplay">25:00</h1>
+      </div>
+
+      <div class="timer-controls">
+        <div class="input-group">
+          <label for="timeInput">Minutes:</label>
+          <input type="number" id="timeInput" min="1" value="25">
+        </div>
+        
+        <div class="buttons">
+          <button id="startBtn">Start</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <p id="statusMessage"></p>
+    </section>
+
+    <section id="forestPage" class="page hidden-page">
+      <h2>Your Forest</h2>
+      <div class="stats">
+        <div class="stat-box">
+          <h3>Sessions</h3>
+          <p id="totalSessions">0</p>
+        </div>
+        <div class="stat-box">
+          <h3>Focus Time</h3>
+          <p id="totalMinutes">0 min</p>
+        </div>
+      </div>
+      
+      <div id="forestGrid" class="forest-grid"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

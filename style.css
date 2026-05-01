@@ -1,0 +1,98 @@
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #81C784;
+  --bg-color: #f1f8e9;
+  --text-color: #2e7d32;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  background-color: var(--white);
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.tabs {
+  display: flex; justify-content: space-around;
+  margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px;
+}
+.tabs button {
+  background: none; border: none; font-size: 16px;
+  font-weight: bold; color: #9e9e9e; cursor: pointer; padding: 5px 10px;
+  transition: color 0.3s ease;
+}
+.tabs button.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
+
+.page { display: none; text-align: center; }
+.active-page { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tree-container { margin: 10px 0; height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.tree-visual { font-size: 70px; transition: transform 0.3s ease; }
+.pop-animation { transform: scale(1.3); }
+#treeStageText { margin-top: 5px; font-weight: 500; color: var(--secondary-color); }
+
+.task-input-container { margin-bottom: 10px; }
+#taskInput {
+  width: 85%; padding: 10px;
+  border: 2px solid var(--secondary-color); border-radius: 8px;
+  font-size: 15px; outline: none; text-align: center;
+}
+#taskInput:focus { border-color: var(--primary-color); }
+
+.timer-display h1 { font-size: 60px; font-weight: 700; margin: 15px 0; color: var(--primary-color); }
+
+.timer-controls { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+.input-group { display: flex; align-items: center; gap: 10px; font-weight: bold; }
+#timeInput {
+  width: 70px; padding: 8px;
+  border: 2px solid var(--secondary-color); border-radius: 8px;
+  text-align: center; font-size: 16px; outline: none;
+}
+
+.buttons { display: flex; gap: 10px; }
+button { padding: 10px 18px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+button:active { transform: scale(0.95); }
+#startBtn { background-color: var(--primary-color); color: white; }
+#pauseBtn { background-color: #ffb74d; color: white; }
+#resetBtn { background-color: #e0e0e0; color: #333; }
+#statusMessage { margin-top: 15px; font-weight: bold; min-height: 24px; }
+
+.stats { display: flex; justify-content: space-around; margin: 20px 0; }
+.stat-box { background-color: var(--bg-color); padding: 15px; border-radius: 12px; width: 45%; border: 1px solid var(--secondary-color); }
+.stat-box h3 { font-size: 14px; margin-bottom: 5px; }
+.stat-box p { font-size: 24px; font-weight: bold; color: var(--primary-color); }
+
+.forest-grid {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 15px; max-height: 250px; overflow-y: auto; padding: 5px;
+}
+.session-card {
+  display: flex; align-items: center;
+  background-color: var(--bg-color);
+  border: 1px solid var(--secondary-color);
+  border-radius: 12px; padding: 12px 15px;
+  animation: fadeIn 0.4s ease; text-align: left;
+}
+.tree-icon { font-size: 30px; margin-right: 15px; }
+.session-info h4 { font-size: 15px; color: var(--text-color); margin-bottom: 4px; }
+.session-info p { font-size: 13px; color: #666; font-weight: bold; }
